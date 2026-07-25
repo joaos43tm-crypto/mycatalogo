@@ -51,10 +51,11 @@ export function CartDrawer() {
             if (res?.success) {
                 // Generate WhatsApp Text
                 const itemsListing = items.map(
-                    item => `${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}`
-                ).join('%0A')
+                    item => `- ${item.quantity}x ${item.name} (R$ ${item.price.toFixed(2).replace('.', ',')} un.) = R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}`
+                ).join('\n')
 
-                const message = `Olá! Gostaria de finalizar o pedido #${res.orderNumber}%0A%0A*Itens:*%0A${itemsListing}%0A%0A*Total:* R$ ${totalPrice.toFixed(2).replace('.', ',')}`
+                const textMessage = `Olá! Gostaria de finalizar o pedido #${res.orderNumber}\n\n*Itens:*\n${itemsListing}\n\n*Valor Total:* R$ ${totalPrice.toFixed(2).replace('.', ',')}\n\nQuais as formas de pagamento?`
+                const message = encodeURIComponent(textMessage)
 
                 const waUrl = `https://wa.me/${res.storePhone}?text=${message}`
 

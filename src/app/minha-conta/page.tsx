@@ -1,11 +1,12 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { decrypt } from '@/lib/jwt'
-import { createClient } from '@/utils/supabase/server'
+import { createAdminClient } from '@/utils/supabase/server'
 import { PublicHeader } from '@/components/layout/public-header'
 import Link from 'next/link'
 import { ShoppingBag, ArrowLeft, Package, Clock, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CustomerOrdersClient } from '@/components/store/CustomerOrdersClient'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,7 +23,8 @@ export default async function MinhaContaPage() {
         redirect('/login')
     }
 
-    const supabase = await createClient()
+    // Use admin client since we handle auth verification manually via custom JWT
+    const supabase = await createAdminClient()
 
     // Fetch customer's orders
     const { data: orders } = await supabase
@@ -34,6 +36,7 @@ export default async function MinhaContaPage() {
             status,
             created_at,
             order_items (
+                id,
                 quantity,
                 unit_price,
                 products ( name )
@@ -66,62 +69,7 @@ export default async function MinhaContaPage() {
                         </Link>
                     </div>
                 ) : (
-                    <div className="space-y-6">
-                        {orders.map((order) => {
-                            const date = new Date(order.created_at).toLocaleDateString('pt-BR', {
-                                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
-                            })
-
-                            const isCompleted = order.status === 'completed' || order.status === 'delivered'
-
-                            return (
-                                <div key={order.id} className="bg-card rounded-3xl p-6 shadow-sm border border-border/50 flex flex-col hover:shadow-md transition-shadow">
-                                    <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-border/50 pb-4 mb-4 gap-4">
-                                        <div>
-                                            <p className="text-sm text-muted-foreground font-medium mb-1">Pedido #{order.order_number}</p>
-                                            <p className="text-xs text-muted-foreground">{date}</p>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            {isCompleted ? (
-                                                <div className="flex items-center gap-1.5 bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-xs font-semibold">
-                                                    <CheckCircle className="w-3.5 h-3.5" />
-                                                    Finalizado
-                                                </div>
-                                            ) : (
-                                                <div className="flex items-center gap-1.5 bg-accent text-accent-foreground px-3 py-1.5 rounded-full text-xs font-semibold">
-                                                    <Clock className="w-3.5 h-3.5" />
-                                                    Pendente
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-3 mb-6">
-                                        {/* @ts-ignore */}
-                                        {order.order_items.map((item, idx) => (
-                                            <div key={idx} className="flex justify-between items-center text-sm">
-                                                <div className="flex items-center gap-2">
-                                                    <Package className="w-4 h-4 text-muted-foreground" />
-                                                    <span className="font-medium">
-                                                        {item.quantity}x {/* @ts-ignore */}
-                                                        {item.products?.name}
-                                                    </span>
-                                                </div>
-                                                <span className="text-muted-foreground">
-                                                    R$ {Number(item.unit_price * item.quantity).toFixed(2).replace('.', ',')}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    <div className="flex justify-between items-center pt-4 border-t border-border/50">
-                                        <span className="text-sm font-medium text-muted-foreground">Total</span>
-                                        <span className="text-xl font-bold text-primary">R$ {Number(order.total).toFixed(2).replace('.', ',')}</span>
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </div>
+                    <CustomerOrdersClient orders={orders} />
                 )}
             </main>
         </div>

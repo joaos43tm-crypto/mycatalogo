@@ -18,17 +18,32 @@ export const metadata: Metadata = {
   description: "Faça seus pedidos pelo WhatsApp",
 };
 
+import { headers } from "next/headers";
+
+import { ThemeProvider } from "@/components/ThemeProvider";
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let theme = 'teal'
+  let storeTheme = 'teal'
+  let adminTheme = 'teal'
+
+  let currentTheme = 'teal'
+
   try {
+    const headersList = await headers()
+    const pathname = headersList.get('x-pathname') || ''
+    const isAdmin = pathname.startsWith('/admin')
+
     const supabase = await createClient()
-    const { data } = await supabase.from('settings').select('theme').limit(1).single()
-    if (data?.theme) {
-      theme = data.theme
+    const { data } = await supabase.from('settings').select('theme, admin_theme').limit(1).single()
+
+    if (data) {
+      storeTheme = data.theme || 'teal'
+      adminTheme = data.admin_theme || 'teal'
+      currentTheme = isAdmin ? adminTheme : storeTheme
     }
   } catch (e) {
     console.error('Error fetching theme', e)
@@ -37,10 +52,13 @@ export default async function RootLayout({
   return (
     <html
       lang="pt-BR"
-      data-theme={theme}
+      data-theme={currentTheme}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider storeTheme={storeTheme} adminTheme={adminTheme} />
+        {children}
+      </body>
     </html>
   );
 }
