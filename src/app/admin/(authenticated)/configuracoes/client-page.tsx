@@ -53,7 +53,7 @@ export default function ConfiguracoesClient({ settings, products }: { settings: 
                         <h2 className="text-xl font-semibold text-primary">Textos e Loja</h2>
                     </div>
 
-                    <form onSubmit={handleSaveSettings} className="space-y-6">
+                    <form key={settings?.id || 'new'} onSubmit={handleSaveSettings} className="space-y-6">
                         <div className="space-y-4">
                             <div>
                                 <label className="flex items-center gap-2 text-sm font-medium text-neutral-700 mb-2">
@@ -84,6 +84,51 @@ export default function ConfiguracoesClient({ settings, products }: { settings: 
                                     <Type className="w-4 h-4" /> Subtítulo (Texto de Apoio)
                                 </label>
                                 <Textarea name="hero_subtitle" defaultValue={settings?.hero_subtitle || ''} required placeholder="Explore nossa seleção..." rows={3} />
+                            </div>
+
+                            <div className="pt-4 border-t border-border/50">
+                                <h3 className="text-sm font-semibold text-primary mb-4">Aparência e Cores</h3>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="flex items-center gap-2 text-sm font-medium text-neutral-700 mb-2">
+                                            Vitríne (Público)
+                                        </label>
+                                        <select
+                                            name="theme"
+                                            defaultValue={settings?.theme || 'teal'}
+                                            className="w-full h-10 px-3 rounded-md border border-input bg-transparent text-sm"
+                                        >
+                                            <option value="teal">Verde Esmeralda</option>
+                                            <option value="mint">Verde Água (Mint)</option>
+                                            <option value="blush">Rosa Pastel (Feminino)</option>
+                                            <option value="lavender">Lilás Pastel</option>
+                                            <option value="peach">Pêssego Pastel</option>
+                                            <option value="ocean">Azul Oceano</option>
+                                            <option value="amber">Âmbar</option>
+                                            <option value="onyx">Preto Ônix</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="flex items-center gap-2 text-sm font-medium text-neutral-700 mb-2">
+                                            Painel Admin
+                                        </label>
+                                        <select
+                                            name="admin_theme"
+                                            defaultValue={settings?.admin_theme || 'teal'}
+                                            className="w-full h-10 px-3 rounded-md border border-input bg-transparent text-sm"
+                                        >
+                                            <option value="teal">Verde Esmeralda</option>
+                                            <option value="mint">Verde Água (Mint)</option>
+                                            <option value="blush">Rosa Pastel (Feminino)</option>
+                                            <option value="lavender">Lilás Pastel</option>
+                                            <option value="peach">Pêssego Pastel</option>
+                                            <option value="ocean">Azul Oceano</option>
+                                            <option value="amber">Âmbar</option>
+                                            <option value="onyx">Preto Ônix</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 

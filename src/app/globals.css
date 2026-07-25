@@ -81,7 +81,7 @@
   --whatsapp: #25D366;
 }
 
-:root[data-theme="teal"] {
+[data-theme="teal"] {
   --primary: #157367;
   --primary-foreground: #FFFFFF;
   --background: #F2F9F8;
@@ -90,16 +90,16 @@
   --ring: #157367;
 }
 
-:root[data-theme="rose"] {
-  --primary: #c57e7e;
-  --primary-foreground: #FFFFFF;
-  --background: #FDF9F9;
-  --accent: #ebd6d6;
+[data-theme="mint"] {
+  --primary: #76c8b4;
+  --primary-foreground: #111111;
+  --background: #f2fbf9;
+  --accent: #cbf0e6;
   --accent-foreground: #111111;
-  --ring: #c57e7e;
+  --ring: #76c8b4;
 }
 
-:root[data-theme="ocean"] {
+[data-theme="ocean"] {
   --primary: #2b5a84;
   --primary-foreground: #FFFFFF;
   --background: #F5F8FA;
@@ -108,7 +108,7 @@
   --ring: #2b5a84;
 }
 
-:root[data-theme="amber"] {
+[data-theme="amber"] {
   --primary: #c97c36;
   --primary-foreground: #FFFFFF;
   --background: #FFFBF7;
@@ -117,7 +117,7 @@
   --ring: #c97c36;
 }
 
-:root[data-theme="onyx"] {
+[data-theme="onyx"] {
   --primary: #252525;
   --primary-foreground: #FFFFFF;
   --background: #F8F8F8;
@@ -126,6 +126,35 @@
   --ring: #252525;
 }
 
+[data-theme="blush"] {
+  /* Pastel Rose / Pink */
+  --primary: #d49a9a;
+  --primary-foreground: #FFFFFF;
+  --background: #fdfafa;
+  --accent: #f2e1e1;
+  --accent-foreground: #111111;
+  --ring: #d49a9a;
+}
+
+[data-theme="lavender"] {
+  /* Pastel Purple / Lilac */
+  --primary: #b39ddb;
+  --primary-foreground: #FFFFFF;
+  --background: #faf8fd;
+  --accent: #e5e0f1;
+  --accent-foreground: #111111;
+  --ring: #b39ddb;
+}
+
+[data-theme="peach"] {
+  /* Pastel Peach / Orange */
+  --primary: #f4b8a4;
+  --primary-foreground: #111111;
+  --background: #fffdfc;
+  --accent: #fae2db;
+  --accent-foreground: #111111;
+  --ring: #f4b8a4;
+}
 
 .dark {
   --background: oklch(0.145 0 0);

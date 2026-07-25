@@ -3,9 +3,10 @@ import { ReactNode } from 'react'
 import { LayoutDashboard, Tag, Package, ShoppingCart, LogOut, Menu, Settings } from 'lucide-react'
 import { adminLogoutAction } from '@/app/actions/admin-auth'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet'
+import { createClient } from '@/utils/supabase/server'
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default async function AdminLayout({ children }: { children: ReactNode }) {
     const NavLinks = () => (
         <>
             <nav className="flex-1 p-4 space-y-2">
@@ -42,8 +43,53 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         </>
     )
 
+    const MobileNavLinks = () => (
+        <>
+            <nav className="flex-1 p-4 space-y-2">
+                <SheetClose render={<Link href="/admin/dashboard" className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors" />}>
+                    <LayoutDashboard className="h-4 w-4" />
+                    Dashboard
+                </SheetClose>
+                <SheetClose render={<Link href="/admin/pedidos" className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors" />}>
+                    <ShoppingCart className="h-4 w-4" />
+                    Pedidos
+                </SheetClose>
+                <SheetClose render={<Link href="/admin/produtos" className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors" />}>
+                    <Package className="h-4 w-4" />
+                    Produtos
+                </SheetClose>
+                <SheetClose render={<Link href="/admin/categorias" className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors" />}>
+                    <Tag className="h-4 w-4" />
+                    Categorias
+                </SheetClose>
+                <SheetClose render={<Link href="/admin/configuracoes" className="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors" />}>
+                    <Settings className="h-4 w-4" />
+                    Configurações
+                </SheetClose>
+            </nav>
+
+            <div className="p-4 border-t border-neutral-200">
+                <form action={adminLogoutAction}>
+                    <SheetClose render={<Button variant="ghost" className="w-full justify-start text-neutral-700" type="submit" />}>
+                        <LogOut className="h-4 w-4 mr-3" />
+                        Sair do Sistema
+                    </SheetClose>
+                </form>
+            </div>
+        </>
+    )
+
+    let adminTheme = 'teal'
+    try {
+        const supabase = await createClient()
+        const { data } = await supabase.from('settings').select('admin_theme').limit(1).single()
+        if (data?.admin_theme) adminTheme = data.admin_theme
+    } catch (e) {
+        console.error('Error fetching admin theme', e)
+    }
+
     return (
-        <div className="min-h-screen bg-background flex flex-col md:flex-row font-sans">
+        <div data-theme={adminTheme} className="min-h-screen bg-background flex flex-col md:flex-row font-sans">
             {/* Desktop Sidebar */}
             <aside className="hidden md:flex w-64 bg-card border-r border-border flex-col shrink-0">
                 <div className="h-16 flex items-center px-6 border-b border-border">
@@ -65,7 +111,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                             <div className="h-16 flex flex-shrink-0 items-center px-6 border-b border-border">
                                 <span className="font-bold text-lg text-primary">Admin Panel</span>
                             </div>
-                            <NavLinks />
+                            <MobileNavLinks />
                         </SheetContent>
                     </Sheet>
                 </header>
