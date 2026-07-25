@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { createClient } from '@/utils/supabase/server'
+import { Analytics } from '@vercel/analytics/next'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,6 +59,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider storeTheme={storeTheme} adminTheme={adminTheme} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
